@@ -6,6 +6,62 @@
   <title>Mark Attendance | HR Connect</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
+  <style>
+    .emp-manager {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .emp-manager input,
+    .emp-manager select {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: inherit;
+      color: inherit;
+    }
+    .emp-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .emp-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 0.85rem;
+    }
+    .emp-chip button {
+      border: none;
+      background: transparent;
+      color: #ef4444;
+      cursor: pointer;
+      font-weight: 700;
+      padding: 0 2px;
+    }
+    .btn-sm {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+    }
+    .btn-danger {
+      border-color: rgba(239, 68, 68, 0.6);
+      color: #ef4444;
+    }
+    .empty-row {
+      text-align: center;
+      padding: 18px;
+      opacity: 0.8;
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -17,23 +73,268 @@
       <a href="leave-records.html">Leave Records</a>
     </nav>
   </header>
+
   <main class="container">
-    <section class="welcome"><div><p class="eyebrow">DAILY ATTENDANCE</p><h1>Mark Attendance</h1><p>Record or update an employee's attendance for a date.</p></div></section>
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">DAILY ATTENDANCE</p>
+        <h1>Mark Attendance</h1>
+        <p>Add unlimited employees, then record or update attendance for any date.</p>
+      </div>
+    </section>
+
     <section class="panel">
-      <div class="panel-heading"><div><h2>Attendance Entry</h2><p>Submitting an employee and date already on the list will update that record.</p></div></div>
+      <div class="panel-heading">
+        <div>
+          <h2>Manage Employees</h2>
+          <p>Added employees stay saved in your browser and appear in the attendance dropdown.</p>
+        </div>
+      </div>
+      <form id="addEmployeeForm" class="emp-manager">
+        <input id="newEmpName" type="text" placeholder="Employee full name" required>
+        <input id="newEmpDept" type="text" placeholder="Department (e.g. IT, HR)" required>
+        <button class="button" type="submit">+ Add Employee</button>
+      </form>
+      <div id="employeeChips" class="emp-chips" aria-live="polite"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Attendance Entry</h2>
+          <p>Submitting an employee and date already on the list will update that record.</p>
+        </div>
+      </div>
       <form id="attendanceForm" class="form-grid">
         <label>Employee<select id="attendanceEmployee" required></select></label>
         <label>Date<input id="attendanceEntryDate" type="date" required></label>
-        <label>Status<select id="attendanceStatus" required><option>Present</option><option>Late</option><option>Absent</option><option>On Leave</option></select></label>
+        <label>Status
+          <select id="attendanceStatus" required>
+            <option value="Present">Present</option>
+            <option value="Late">Late</option>
+            <option value="Absent">Absent</option>
+            <option value="On Leave">On Leave</option>
+          </select>
+        </label>
         <button class="button" type="submit">Save attendance</button>
       </form>
       <p id="attendanceMessage" class="form-message" aria-live="polite"></p>
     </section>
+
     <section class="panel">
-      <div class="panel-heading"><div><h2>Records for Selected Date</h2><p>Change the date above to view another day.</p></div></div>
-      <div class="table-wrap"><table><thead><tr><th>Employee</th><th>Department</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="attendanceEntryRows"></tbody></table></div>
+      <div class="panel-heading">
+        <div>
+          <h2>Records for Selected Date</h2>
+          <p>Change the date above to view another day.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Employee</th>
+              <th>Department</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="attendanceEntryRows"></tbody>
+        </table>
+      </div>
     </section>
   </main>
+
   <footer>© 2026 HR Connect · Student Project</footer>
+
+  <script>
+    (function () {
+      const EMP_KEY = "hrConnectEmployees_v1";
+      const ATT_KEY = "hrConnectAttendance_v1";
+
+      const defaultEmployees = [
+        { name: "Ali Raza", department: "Engineering" },
+        { name: "Sara Khan", department: "HR" },
+        { name: "Usman Tariq", department: "Accounts" },
+        { name: "Hina Noor", department: "Operations" }
+      ];
+
+      const empForm = document.getElementById("addEmployeeForm");
+      const empNameInput = document.getElementById("newEmpName");
+      const empDeptInput = document.getElementById("newEmpDept");
+      const chipsWrap = document.getElementById("employeeChips");
+
+      const attForm = document.getElementById("attendanceForm");
+      const empSelect = document.getElementById("attendanceEmployee");
+      const dateInput = document.getElementById("attendanceEntryDate");
+      const statusSelect = document.getElementById("attendanceStatus");
+      const msgEl = document.getElementById("attendanceMessage");
+      const rowsBody = document.getElementById("attendanceEntryRows");
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function loadEmployees() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(EMP_KEY));
+          if (Array.isArray(raw) && raw.length) return raw;
+        } catch (_) {}
+        localStorage.setItem(EMP_KEY, JSON.stringify(defaultEmployees));
+        return [...defaultEmployees];
+      }
+
+      function saveEmployees(list) {
+        localStorage.setItem(EMP_KEY, JSON.stringify(list));
+      }
+
+      function loadAttendance() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(ATT_KEY));
+          return Array.isArray(raw) ? raw : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveAttendance(records) {
+        localStorage.setItem(ATT_KEY, JSON.stringify(records));
+      }
+
+      function syncEmployeeUI() {
+        const employees = loadEmployees();
+        const previousVal = empSelect.value;
+
+        // Avoid duplicate options if script.js also populated it
+        empSelect.innerHTML = employees
+          .map((e) => `<option value="${escapeHtml(e.name)}">${escapeHtml(e.name)} (${escapeHtml(e.department)})</option>`)
+          .join("");
+
+        if (previousVal && employees.some((e) => e.name === previousVal)) {
+          empSelect.value = previousVal;
+        }
+
+        chipsWrap.innerHTML = employees
+          .map(
+            (e, idx) => `
+              <span class="emp-chip">
+                ${escapeHtml(e.name)} · ${escapeHtml(e.department)}
+                <button type="button" title="Remove" data-emp-idx="${idx}">×</button>
+              </span>
+            `
+          )
+          .join("");
+
+        chipsWrap.querySelectorAll("button[data-emp-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-emp-idx"));
+            const updated = loadEmployees().filter((_, i) => i !== idx);
+            saveEmployees(updated);
+            syncEmployeeUI();
+          });
+        });
+      }
+
+      function renderAttendanceRows() {
+        const selectedDate = dateInput.value;
+        const employees = loadEmployees();
+        const deptMap = new Map(employees.map((e) => [e.name, e.department]));
+        const records = loadAttendance().filter((r) => !selectedDate || r.date === selectedDate);
+
+        if (!records.length) {
+          rowsBody.innerHTML = '<tr><td colspan="5" class="empty-row">No attendance records for this date.</td></tr>';
+          return;
+        }
+
+        rowsBody.innerHTML = records
+          .map((rec, idx) => {
+            const dept = deptMap.get(rec.employee) || rec.department || "General";
+            return `
+              <tr>
+                <td>${escapeHtml(rec.employee)}</td>
+                <td>${escapeHtml(dept)}</td>
+                <td>${escapeHtml(rec.date)}</td>
+                <td>${escapeHtml(rec.status)}</td>
+                <td><button type="button" class="btn-sm btn-danger" data-del-idx="${idx}">Delete</button></td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        rowsBody.querySelectorAll("button[data-del-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = records[Number(btn.getAttribute("data-del-idx"))];
+            const remaining = loadAttendance().filter(
+              (r) => !(r.employee === target.employee && r.date === target.date)
+            );
+            saveAttendance(remaining);
+            renderAttendanceRows();
+          });
+        });
+      }
+
+      empForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = empNameInput.value.trim();
+        const department = empDeptInput.value.trim();
+        if (!name || !department) return;
+
+        const employees = loadEmployees();
+        const existingIdx = employees.findIndex(
+          (item) => item.name.toLowerCase() === name.toLowerCase()
+        );
+        if (existingIdx >= 0) {
+          employees[existingIdx].department = department;
+        } else {
+          employees.push({ name, department });
+        }
+
+        saveEmployees(employees);
+        empForm.reset();
+        syncEmployeeUI();
+        empSelect.value = name;
+        msgEl.textContent = `Employee "${name}" ready in list.`;
+      });
+
+      attForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const employee = empSelect.value;
+        const date = dateInput.value;
+        const status = statusSelect.value;
+        if (!employee || !date) return;
+
+        const employees = loadEmployees();
+        const department = employees.find((x) => x.name === employee)?.department || "General";
+        const records = loadAttendance();
+        const existingIdx = records.findIndex(
+          (r) => r.employee === employee && r.date === date
+        );
+
+        const entry = { employee, department, date, status };
+        if (existingIdx >= 0) {
+          records[existingIdx] = entry;
+        } else {
+          records.push(entry);
+        }
+
+        saveAttendance(records);
+        msgEl.textContent = `Saved ${status} for ${employee} on ${date}.`;
+        renderAttendanceRows();
+      });
+
+      dateInput.addEventListener("change", renderAttendanceRows);
+
+      if (!dateInput.value) {
+        dateInput.value = new Date().toISOString().slice(0, 10);
+      }
+
+      syncEmployeeUI();
+      renderAttendanceRows();
+    })();
+  </script>
 </body>
 </html>
