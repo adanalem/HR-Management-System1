@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Employee | HR Connect</title>
+    <title>Employees Directory | HR Connect</title>
     <link rel="stylesheet" href="HRstyle.css">
 </head>
 <body>
@@ -20,8 +20,8 @@
             <div class="nav-group">
                 <h2>Employee Management</h2>
                 <a href="index.html" data-page="index.html">Module Home</a>
-                <a href="employees.html" data-page="employees.html">Employees Directory</a>
-                <a href="add-employee.html" data-page="add-employee.html" class="active">Add Employee</a>
+                <a href="employees.html" data-page="employees.html" class="active">Employees Directory</a>
+                <a href="add-employee.html" data-page="add-employee.html">Add Employee</a>
                 <a href="profile.html" data-page="profile.html">Employee Profile</a>
             </div>
             <div class="nav-group">
@@ -32,61 +32,47 @@
     </nav>
 
     <main id="main-content">
-        <section id="add-employee-header">
-            <h1>Add New Employee</h1>
-            <p>Enter the employee details below to add a new employee to the directory.</p>
-            <h2>Employee Information</h2>
+        <section id="directory-header">
+            <h1>Employees Directory</h1>
+            <p>View, search, and manage all registered employees in your organization.</p>
+            <h2>All Employees</h2>
         </section>
 
-        <section id="employee-form">
-            <h2>Personal Details</h2>
-            <form id="addEmployeeForm">
-                <label>Employee ID: <input id="empId" type="text" required></label><br>
-                <label>First Name: <input id="firstName" type="text" required></label><br>
-                <label>Last Name: <input id="lastName" type="text" required></label><br>
-                <label>Date of Birth: <input id="dob" type="date"></label><br>
-                <label>Gender:</label><br>
-                <label><input type="radio" name="gender" value="Male">Male</label><br>
-                <label><input type="radio" name="gender" value="Female">Female</label><br>
-                <label><input type="radio" name="gender" value="Other">Other</label><br>
-                <label>Phone Number: <input id="phone" type="tel"></label><br>
-                <label>Email Address: <input id="email" type="email" required></label><br>
-                <label>Home Address: <textarea id="address"></textarea></label>
+        <section id="search-section">
+            <h2>Search Employees</h2>
+            <input type="text" id="search" placeholder="Search by employee name or ID">
+            <button type="button" id="searchBtn">Search</button>
+        </section>
 
-                <h2>Employment Details</h2>
-                <label>Department:</label><br>
-                <select id="department" required>
-                    <option value="">Select Department</option>
-                    <option value="IT">IT</option>
-                    <option value="HR">HR</option>
-                    <option value="Finance">Finance</option>
-                    <option value="Marketing">Marketing</option>
-                    <option value="Sales">Sales</option>
-                    <option value="Operations">Operations</option>
-                    <option value="Customer Support">Customer Support</option>
-                </select><br>
-                <label>Job Position: <input id="position" type="text" required></label><br>
-                <label>Employment Type:</label><br>
-                <select id="employmentType">
-                    <option value="">Select Employment Type</option>
-                    <option value="Full-time">Full-time</option>
-                    <option value="Part-time">Part-time</option>
-                    <option value="Contract">Contract</option>
-                    <option value="Internship">Internship</option>
-                </select><br>
-                <label>Joining Date: <input id="joiningDate" type="date"></label><br>
-                <label>Salary: <input id="salary" type="number"></label><br>
-                <label>Work Location: <input id="workLocation" type="text"></label>
+        <section id="department-filter">
+            <h2>Filter by Department</h2>
+            <select id="deptFilter">
+                <option value="all">All Departments</option>
+                <option value="IT">IT</option>
+                <option value="HR">HR</option>
+                <option value="Finance">Finance</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Sales">Sales</option>
+                <option value="Operations">Operations</option>
+                <option value="Customer Support">Customer Support</option>
+            </select>
+        </section>
 
-                <h2>Emergency Contact Details</h2>
-                <label>Emergency Contact Name: <input id="emergencyName" type="text"></label><br>
-                <label>Relationship: <input id="emergencyRelation" type="text"></label><br>
-                <label>Emergency Phone Number: <input id="emergencyPhone" type="tel"></label><br><br>
-
-                <button type="submit">Submit Employee</button>
-                <button type="reset">Reset Form</button>
-            </form>
-            <p id="employeeFormMessage" aria-live="polite"></p>
+        <section id="employee-list">
+            <table border="1" id="employee-table">
+                <thead>
+                    <tr>
+                        <th>Employee ID</th>
+                        <th>Employee Name</th>
+                        <th>Department</th>
+                        <th>Position</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="employeeTableBody"></tbody>
+            </table>
         </section>
     </main>
 
@@ -94,49 +80,85 @@
     <script>
         (function () {
             const KEY = "hrConnectDirectory_v1";
-            const form = document.getElementById("addEmployeeForm");
-            const msg = document.getElementById("employeeFormMessage");
+            const defaultEmployees = [
+                { id: "EMP001", firstName: "Ahmed", lastName: "Ali", department: "IT", position: "Developer", email: "ahmed@gmail.com", status: "Active" },
+                { id: "EMP002", firstName: "Sara", lastName: "Khan", department: "HR", position: "HR Manager", email: "sara@gmail.com", status: "Active" },
+                { id: "EMP003", firstName: "John", lastName: "Smith", department: "Finance", position: "Accountant", email: "john@gmail.com", status: "Inactive" }
+            ];
 
-            form.addEventListener("submit", function (e) {
-                e.preventDefault();
-                const gender = form.querySelector('input[name="gender"]:checked')?.value || "";
-                const record = {
-                    id: document.getElementById("empId").value.trim(),
-                    firstName: document.getElementById("firstName").value.trim(),
-                    lastName: document.getElementById("lastName").value.trim(),
-                    dob: document.getElementById("dob").value,
-                    gender,
-                    phone: document.getElementById("phone").value.trim(),
-                    email: document.getElementById("email").value.trim(),
-                    address: document.getElementById("address").value.trim(),
-                    department: document.getElementById("department").value,
-                    position: document.getElementById("position").value.trim(),
-                    employmentType: document.getElementById("employmentType").value,
-                    joiningDate: document.getElementById("joiningDate").value,
-                    salary: document.getElementById("salary").value,
-                    workLocation: document.getElementById("workLocation").value.trim(),
-                    emergencyName: document.getElementById("emergencyName").value.trim(),
-                    emergencyRelation: document.getElementById("emergencyRelation").value.trim(),
-                    emergencyPhone: document.getElementById("emergencyPhone").value.trim()
-                };
+            const tbody = document.getElementById("employeeTableBody");
+            const searchInput = document.getElementById("search");
+            const searchBtn = document.getElementById("searchBtn");
+            const deptFilter = document.getElementById("deptFilter");
 
-                let list = [];
+            function escapeHtml(str) {
+                return String(str ?? "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;");
+            }
+
+            function loadEmployees() {
                 try {
                     const parsed = JSON.parse(localStorage.getItem(KEY));
-                    if (Array.isArray(parsed)) list = parsed;
+                    if (Array.isArray(parsed) && parsed.length) return parsed;
                 } catch (_) {}
+                localStorage.setItem(KEY, JSON.stringify(defaultEmployees));
+                return [...defaultEmployees];
+            }
 
-                const idx = list.findIndex((x) => x.id === record.id);
-                if (idx >= 0) {
-                    list[idx] = record;
-                } else {
-                    list.unshift(record);
+            function render() {
+                const all = loadEmployees();
+                const query = (searchInput.value || "").trim().toLowerCase();
+                const dept = deptFilter.value;
+
+                const filtered = all.filter((emp) => {
+                    const fullName = `${emp.firstName || ""} ${emp.lastName || ""}`.trim();
+                    const matchesDept = dept === "all" || (emp.department || "").toLowerCase() === dept.toLowerCase();
+                    const matchesQuery =
+                        !query ||
+                        (emp.id || "").toLowerCase().includes(query) ||
+                        fullName.toLowerCase().includes(query);
+                    return matchesDept && matchesQuery;
+                });
+
+                if (!filtered.length) {
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No matching employees found.</td></tr>';
+                    return;
                 }
 
-                localStorage.setItem(KEY, JSON.stringify(list));
-                msg.textContent = `Saved ${record.firstName} ${record.lastName} (${record.id}) to browser storage.`;
-                form.reset();
-            });
+                tbody.innerHTML = filtered
+                    .map((emp) => {
+                        const fullName = `${emp.firstName || ""} ${emp.lastName || ""}`.trim() || "Unnamed";
+                        const status = emp.status || "Active";
+                        return `
+                            <tr>
+                                <td>${escapeHtml(emp.id)}</td>
+                                <td>${escapeHtml(fullName)}</td>
+                                <td>${escapeHtml(emp.department)}</td>
+                                <td>${escapeHtml(emp.position)}</td>
+                                <td>${escapeHtml(emp.email)}</td>
+                                <td>${escapeHtml(status)}</td>
+                                <td><button type="button" class="view-profile-btn" data-emp-id="${escapeHtml(emp.id)}">View Profile</button></td>
+                            </tr>
+                        `;
+                    })
+                    .join("");
+
+                tbody.querySelectorAll(".view-profile-btn").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const empId = btn.getAttribute("data-emp-id");
+                        window.location.href = `profile.html?id=${encodeURIComponent(empId)}`;
+                    });
+                });
+            }
+
+            searchInput.addEventListener("input", render);
+            searchBtn.addEventListener("click", render);
+            deptFilter.addEventListener("change", render);
+
+            render();
         })();
     </script>
 </body>
