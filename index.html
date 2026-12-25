@@ -3,36 +3,230 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>HR Management System</title>
+  <title>HR Management System — Team Hub</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --pending: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 44px 20px 64px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 36px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 0.98rem;
+    }
+
+    section.member {
+      margin-bottom: 32px;
+    }
+
+    .member-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .member-header h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .badge.pending {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--pending);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    a.card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      color: var(--text);
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    a.card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background: #243247;
+    }
+
+    .card-title {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .card-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .pending-box {
+      background: rgba(17, 24, 39, 0.75);
+      border: 1px dashed rgba(245, 158, 11, 0.45);
+      border-radius: 12px;
+      padding: 18px 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
 </head>
 <body>
-  <h1>HR Management System</h1>
+  <div class="container">
+    <header>
+      <h1>HR Management System</h1>
+      <p>Central project hub for ICT team modules — GitHub Pages</p>
+    </header>
 
-  <h2>Adan Alem</h2>
-  <ul>
-    <li><a href="./Adan%20Alem/announcements.html">Announcements</a></li>
-    <li><a href="./Adan%20Alem/performance.html">Performance</a></li>
-    <li><a href="./Adan%20Alem/salary-dashboard.html">Salary Dashboard</a></li>
-    <li><a href="./Adan%20Alem/salary-records.html">Salary Records</a></li>
-  </ul>
+    <section class="member">
+      <div class="member-header">
+        <h2>Adan Alem</h2>
+        <span class="badge">Live</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="./Adan%20Alem/announcements.html">
+          <div class="card-title">Announcements</div>
+          <div class="card-meta">Adan Alem module</div>
+        </a>
+        <a class="card" href="./Adan%20Alem/performance.html">
+          <div class="card-title">Performance</div>
+          <div class="card-meta">Adan Alem module</div>
+        </a>
+        <a class="card" href="./Adan%20Alem/salary-dashboard.html">
+          <div class="card-title">Salary Dashboard</div>
+          <div class="card-meta">Adan Alem module</div>
+        </a>
+        <a class="card" href="./Adan%20Alem/salary-records.html">
+          <div class="card-title">Salary Records</div>
+          <div class="card-meta">Adan Alem module</div>
+        </a>
+      </div>
+    </section>
 
-  <h2>pervaiz</h2>
-  <ul>
-    <li><a href="./pervaiz/applicant-records.html">Applicant Records</a></li>
-    <li><a href="./pervaiz/interview-schedule.html">Interview Schedule</a></li>
-    <li><a href="./pervaiz/job-application.html">Job Application</a></li>
-    <li><a href="./pervaiz/job-vacancies.html">Job Vacancies</a></li>
-  </ul>
+    <section class="member">
+      <div class="member-header">
+        <h2>pervaiz ict</h2>
+        <span class="badge">Updated</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="./pervaiz%20ict/interview-schedule.html">
+          <div class="card-title">Interview Schedule</div>
+          <div class="card-meta">pervaiz ict module</div>
+        </a>
+        <a class="card" href="./pervaiz%20ict/job-application.html">
+          <div class="card-title">Job Application</div>
+          <div class="card-meta">pervaiz ict module</div>
+        </a>
+        <a class="card" href="./pervaiz%20ict/job-vacancies.html">
+          <div class="card-title">Job Vacancies</div>
+          <div class="card-meta">pervaiz ict module</div>
+        </a>
+      </div>
+    </section>
 
-  <h2>sohan kumar</h2>
-  <ul>
-    <li><a href="./sohan%20kumar/index.html">Index</a></li>
-    <li><a href="./sohan%20kumar/add-employee.html">Add Employee</a></li>
-    <li><a href="./sohan%20kumar/employees.html">Employees</a></li>
-    <li><a href="./sohan%20kumar/profile.html">Profile</a></li>
-  </ul>
+    <section class="member">
+      <div class="member-header">
+        <h2>sohan kumar</h2>
+        <span class="badge">Live</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="./sohan%20kumar/index.html">
+          <div class="card-title">Module Home</div>
+          <div class="card-meta">sohan kumar module</div>
+        </a>
+        <a class="card" href="./sohan%20kumar/add-employee.html">
+          <div class="card-title">Add Employee</div>
+          <div class="card-meta">sohan kumar module</div>
+        </a>
+        <a class="card" href="./sohan%20kumar/employees.html">
+          <div class="card-title">Employees</div>
+          <div class="card-meta">sohan kumar module</div>
+        </a>
+        <a class="card" href="./sohan%20kumar/profile.html">
+          <div class="card-title">Profile</div>
+          <div class="card-meta">sohan kumar module</div>
+        </a>
+      </div>
+    </section>
 
-  <h2>4th Member (Pending)</h2>
-  <p>Module will be added once received.</p>
+    <section class="member">
+      <div class="member-header">
+        <h2>4th Member</h2>
+        <span class="badge pending">Pending</span>
+      </div>
+      <div class="pending-box">
+        4th member ka module abhi pending hai. Jab folder push ho jaye, to yahan unke cards add kar dena.
+      </div>
+    </section>
+
+    <footer>HR-Management-System1 • Prepared by Adan</footer>
+  </div>
 </body>
 </html>
