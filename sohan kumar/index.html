@@ -3,126 +3,146 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home | HR Connect</title>
+    <title>Module Home | HR Connect</title>
     <link rel="stylesheet" href="HRstyle.css">
 </head>
 <body>
     <nav id="navvv">
-    <div class="nav-brand">
-        <div class="brand-mark">HR</div>
-        <div class="brand-text">
-            <h1>HR Connect</h1>
-            <p>Human Resources Workspace</p>
+        <div class="nav-brand">
+            <div class="brand-mark">HR</div>
+            <div class="brand-text">
+                <h1>HR Connect</h1>
+                <p>Employee Management</p>
+            </div>
+            <span class="module-count">4 PAGES</span>
         </div>
-        <span class="module-count">16 MODULES</span>
-    </div>
-    <div class="nav-groups">
-        <div class="nav-group">
-            <h2>Employee Management</h2>
-            <a href="index.html" data-page="index.html" class="active">Home Dashboard</a>
-            <a href="employees.html" data-page="employees.html">Employee Directory</a>
-            <a href="add-employee.html" data-page="add-employee.html">Add Employee</a>
-            <a href="profile.html" data-page="profile.html">Employee Profile</a>
+        <div class="nav-groups">
+            <div class="nav-group">
+                <h2>Employee Management</h2>
+                <a href="index.html" data-page="index.html" class="active">Module Home</a>
+                <a href="employees.html" data-page="employees.html">Employees Directory</a>
+                <a href="add-employee.html" data-page="add-employee.html">Add Employee</a>
+                <a href="profile.html" data-page="profile.html">Employee Profile</a>
+            </div>
+            <div class="nav-group">
+                <h2>Project Hub</h2>
+                <a href="../index.html">Central Team Hub</a>
+            </div>
         </div>
-        <div class="nav-group">
-            <h2>Attendance &amp; Leave</h2>
-            <a href="attendance-dashboard.html">Attendance Dashboard</a>
-            <a href="mark-attendance.html">Mark Attendance</a>
-            <a href="leave-application.html">Apply for Leave</a>
-            <a href="leave-records.html">Leave Records</a>
-        </div>
-        <div class="nav-group">
-            <h2>Salary &amp; People</h2>
-            <a href="salary-dashboard.html">Salary Dashboard</a>
-            <a href="salary-records.html">Salary Records</a>
-            <a href="performance.html">Performance</a>
-            <a href="announcements.html">Announcements</a>
-        </div>
-        <div class="nav-group">
-            <h2>Recruitment</h2>
-            <a href="job-vacancies.html">Job Vacancies</a>
-            <a href="job-application.html">Application Form</a>
-            <a href="applicant-records.html">Applicant Records</a>
-            <a href="interview-schedule.html">Interview Schedule</a>
-        </div>
-    </div>
-</nav>
+    </nav>
 
-    <section id="sec">
-        <h1>Welcome to HR Management System</h1>
-        <p>Manage your organization's workforce efficiently with our HR Management System. View employee information, manage records, add new employees, and keep track of your company's workforce all in one place.</p>
-        <h2>Dashboard Overview</h2>
-    </section>
+    <main id="main-content">
+        <section id="sec">
+            <h1>Welcome to HR Management System</h1>
+            <p>Manage your organization's workforce efficiently with our HR Management System. View employee information, manage records, add new employees, and keep track of your company's workforce all in one place.</p>
+            <h2>Dashboard Overview</h2>
+        </section>
 
-    <div id="stats">
-    <div id="total">
-        <h3>Total Employees</h3>
-        <p>120</p>
-    </div>
-    <div id="active">
-        <h3>Active Employees</h3>
-        <p>105</p>
-    </div>
-    <div id="new">
-        <h3>New Employees</h3>
-        <p>10</p>
-    </div>
-    <div id="inactive">
-        <h3>Inactive Employees</h3>
-        <p>5</p>
-    </div>
-    </div>
+        <div id="stats">
+            <div id="total">
+                <h3>Total Employees</h3>
+                <p id="statTotal">0</p>
+            </div>
+            <div id="active">
+                <h3>Active Employees</h3>
+                <p id="statActive">0</p>
+            </div>
+            <div id="new">
+                <h3>Departments</h3>
+                <p id="statDepts">0</p>
+            </div>
+            <div id="inactive">
+                <h3>Inactive Employees</h3>
+                <p id="statInactive">0</p>
+            </div>
+        </div>
 
-    <section id="quick-actions">
-        <h2>Quick Actions</h2>
-        <div>
-            <h3>Add New Employee</h3>
-            <p>Register a new employee in the system.</p>
-            <button>Add Employee</button>
-        </div>
-        <div>
-            <h3>View Employee Directory</h3>
-            <p>View and manage all registered employees.</p>
-            <button>View Employees</button>
-        </div>
-    </section>
-    <section id="recent-emp">
-        <h2>Recent Employees</h2>
-        <table border ="1">
-            <thead>
-            <tr>
-                <th>Employee ID</th>
-                <th>Employee Name</th>
-                <th>Department</th>
-                <th>Position</th>
-                <th>Status</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td>EMP001</td>
-                <td>Ahmed Ali</td>
-                <td>IT</td>
-                <td>Developer</td>
-                <td>Active</td>
-            </tr>
-            <tr>
-                <td>EMP002</td>
-                <td>Sara Khan</td>
-                <td>HR</td>
-                <td>HR Manager</td>
-                <td>Active</td>
-            </tr>
-            <tr>
-                <td>EMP003</td>
-                <td>John Smith</td>
-                <td>Finance</td>
-                <td>Accountant</td>
-                <td>Inactive</td>
-            </tr>
-            </tbody>
-        </table>
-    </section>
-<script src="HRscript.js"></script>
+        <section id="quick-actions">
+            <h2>Quick Actions</h2>
+            <div>
+                <h3>Add New Employee</h3>
+                <p>Register a new employee in the system.</p>
+                <button type="button" onclick="window.location.href='add-employee.html'">Add Employee</button>
+            </div>
+            <div>
+                <h3>View Employee Directory</h3>
+                <p>View and manage all registered employees.</p>
+                <button type="button" onclick="window.location.href='employees.html'">View Employees</button>
+            </div>
+        </section>
+
+        <section id="recent-emp">
+            <h2>Recent Employees</h2>
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Employee ID</th>
+                        <th>Employee Name</th>
+                        <th>Department</th>
+                        <th>Position</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="recentEmployeeBody"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="HRscript.js"></script>
+    <script>
+        (function () {
+            const KEY = "hrConnectDirectory_v1";
+            const defaultEmployees = [
+                { id: "EMP001", firstName: "Ahmed", lastName: "Ali", department: "IT", position: "Developer", email: "ahmed@gmail.com", status: "Active" },
+                { id: "EMP002", firstName: "Sara", lastName: "Khan", department: "HR", position: "HR Manager", email: "sara@gmail.com", status: "Active" },
+                { id: "EMP003", firstName: "John", lastName: "Smith", department: "Finance", position: "Accountant", email: "john@gmail.com", status: "Inactive" }
+            ];
+
+            function escapeHtml(str) {
+                return String(str ?? "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;");
+            }
+
+            function loadEmployees() {
+                try {
+                    const parsed = JSON.parse(localStorage.getItem(KEY));
+                    if (Array.isArray(parsed) && parsed.length) return parsed;
+                } catch (_) {}
+                localStorage.setItem(KEY, JSON.stringify(defaultEmployees));
+                return [...defaultEmployees];
+            }
+
+            const employees = loadEmployees();
+            const activeCount = employees.filter((e) => (e.status || "Active").toLowerCase() === "active").length;
+            const inactiveCount = employees.filter((e) => (e.status || "").toLowerCase() === "inactive").length;
+            const deptCount = new Set(employees.map((e) => (e.department || "").trim()).filter(Boolean)).size;
+
+            document.getElementById("statTotal").textContent = String(employees.length);
+            document.getElementById("statActive").textContent = String(activeCount);
+            document.getElementById("statDepts").textContent = String(deptCount);
+            document.getElementById("statInactive").textContent = String(inactiveCount);
+
+            const tbody = document.getElementById("recentEmployeeBody");
+            const recent = employees.slice(0, 5);
+            tbody.innerHTML = recent
+                .map((emp) => {
+                    const fullName = `${emp.firstName || ""} ${emp.lastName || ""}`.trim() || "Unnamed";
+                    const status = emp.status || "Active";
+                    return `
+                        <tr>
+                            <td>${escapeHtml(emp.id)}</td>
+                            <td>${escapeHtml(fullName)}</td>
+                            <td>${escapeHtml(emp.department)}</td>
+                            <td>${escapeHtml(emp.position)}</td>
+                            <td>${escapeHtml(status)}</td>
+                        </tr>
+                    `;
+                })
+                .join("");
+        })();
+    </script>
 </body>
 </html>
