@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Application Form | HR Connect</title>
+  <link rel="stylesheet" href="Parvaiz_style_viva.css">
+  <link rel="stylesheet" href="../Adan Alem/style.css">
+  <script src="parvaiz.js" defer></script>
+  <script src="../General/app-shell.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="../General/index.html">HR <span>Connect</span></a>
+  <nav>
+    <a href="job-vacancies.html">Job Vacancies</a>
+    <a class="active" href="job-application.html">Application Form</a>
+    <a href="applicant-records.html">Applicant Records</a>
+    <a href="interview-schedule.html">Interview Schedule</a>
+    <a href="../Adan Alem/salary-dashboard.html">Salary Dashboard</a>
+  </nav>
+</header>
+
+<main class="container">
+
+<section class="welcome">
+  <div><p class="eyebrow">JOIN OUR TEAM</p><h1>Job Application Form</h1><p>Enter your details to apply for an available position.</p></div>
+</section>
+<section class="panel">
+  <div class="panel-heading"><div><h2>Applicant Information</h2><p>All fields are required.</p></div></div>
+  <form id="applicationForm" class="form-grid">
+    <label>Full name<input id="applicantName" type="text" placeholder="e.g. Ali Ahmed" required></label>
+    <label>Email address<input id="applicantEmail" type="email" placeholder="name@example.com" required></label>
+    <label>Phone number<input id="applicantPhone" type="tel" placeholder="03XXXXXXXXX" required></label>
+    <label>Position
+      <select id="applicantPosition" required>
+        <option value="">Select a position</option>
+        <option>Web Developer</option><option>HR Assistant</option>
+        <option>Computer Lab Assistant</option><option>Accounts Assistant</option>
+      </select>
+    </label>
+    <label>Education<input id="applicantEducation" type="text" placeholder="e.g. BS Computer Science" required></label>
+    <button class="button" type="submit">Submit Application</button>
+  </form>
+  <p id="applicationMessage" class="form-message" aria-live="polite"></p>
+</section>
+
+</main>
+<footer>© 2026 HR Connect · Student Project</footer>
+</body>
+</html>

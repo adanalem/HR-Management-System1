@@ -1,4 +1,4 @@
-// HR Connect - basic JavaScript for Adan's four pages.
+// HR Connect - basic JavaScript for the project pages.
 // Data is saved in this browser using localStorage.
 
 const defaultSalaries = [
@@ -40,6 +40,354 @@ function showDate() {
       day: "numeric", month: "short", year: "numeric"
     });
   }
+}
+
+function localDateValue(date = new Date()) {
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60000)
+    .toISOString()
+    .slice(0, 10);
+}
+
+function formatDate(value) {
+  if (!value) return "";
+  const [year, month, day] = value.split("-").map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString("en-PK", {
+    day: "numeric", month: "short", year: "numeric"
+  });
+}
+
+function getAttendanceRecords() {
+  const today = localDateValue();
+  const employees = getData("hrSalaries", defaultSalaries);
+  const sampleStatuses = ["Present", "Present", "Late", "Absent"];
+  const sampleAttendance = employees.map((employee, index) => ({
+    name: employee.name,
+    department: employee.department,
+    date: today,
+    status: sampleStatuses[index % sampleStatuses.length]
+  }));
+  return getData("hrAttendance", sampleAttendance);
+}
+
+function appendCell(row, value) {
+  const cell = document.createElement("td");
+  cell.textContent = value;
+  row.appendChild(cell);
+  return cell;
+}
+
+function appendStatusCell(row, value) {
+  const cell = document.createElement("td");
+  const badge = document.createElement("span");
+  badge.className = "status " + value.toLowerCase().replace(/\s+/g, "-");
+  badge.textContent = value;
+  cell.appendChild(badge);
+  row.appendChild(cell);
+}
+
+function loadAttendanceDashboard(searchText = "", date = localDateValue()) {
+  const rows = document.getElementById("attendanceDashboardRows");
+  if (!rows) return;
+
+  const records = getAttendanceRecords();
+  const dailyRecords = records.filter(record => record.date === date);
+  document.getElementById("attendanceMarkedCount").textContent = dailyRecords.length;
+  document.getElementById("attendancePresentCount").textContent =
+    dailyRecords.filter(record => record.status === "Present").length;
+  document.getElementById("attendanceLateCount").textContent =
+    dailyRecords.filter(record => record.status === "Late").length;
+  document.getElementById("attendanceAbsentCount").textContent =
+    dailyRecords.filter(record => record.status === "Absent").length;
+
+  const filtered = dailyRecords.filter(record =>
+    record.name.toLowerCase().includes(searchText.toLowerCase())
+  );
+  rows.innerHTML = "";
+  filtered.forEach(record => {
+    const row = document.createElement("tr");
+    appendCell(row, record.name);
+    appendCell(row, record.department);
+    appendCell(row, formatDate(record.date));
+    appendStatusCell(row, record.status);
+    rows.appendChild(row);
+  });
+
+  if (filtered.length === 0) {
+    rows.innerHTML = '<tr><td colspan="4">No attendance records for this date.</td></tr>';
+  }
+}
+
+function populateEmployeeSelect(select) {
+  select.innerHTML = '<option value="">Select an employee</option>';
+  getData("hrSalaries", defaultSalaries).forEach(employee => {
+    const option = document.createElement("option");
+    option.value = employee.name;
+    option.textContent = employee.name;
+    select.appendChild(option);
+  });
+}
+
+function loadAttendanceEntry(date) {
+  const rows = document.getElementById("attendanceEntryRows");
+  if (!rows) return;
+  const records = getAttendanceRecords();
+  const todaysRecords = records
+    .map((record, index) => ({ ...record, originalIndex: index }))
+    .filter(record => record.date === date);
+
+  rows.innerHTML = "";
+  todaysRecords.forEach(record => {
+    const row = document.createElement("tr");
+    appendCell(row, record.name);
+    appendCell(row, record.department);
+    appendCell(row, formatDate(record.date));
+    appendStatusCell(row, record.status);
+    const action = document.createElement("td");
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "delete-button";
+    deleteButton.type = "button";
+    deleteButton.textContent = "Delete";
+    deleteButton.dataset.deleteAttendance = record.originalIndex;
+    action.appendChild(deleteButton);
+    row.appendChild(action);
+    rows.appendChild(row);
+  });
+
+  if (todaysRecords.length === 0) {
+    rows.innerHTML = '<tr><td colspan="5">No attendance records for this date.</td></tr>';
+  }
+}
+
+function setupAttendanceDashboard() {
+  const dateInput = document.getElementById("attendanceDate");
+  const searchInput = document.getElementById("attendanceSearch");
+  if (!dateInput) return;
+
+  dateInput.value = localDateValue();
+  loadAttendanceDashboard("", dateInput.value);
+  dateInput.addEventListener("change", () => {
+    loadAttendanceDashboard(searchInput.value, dateInput.value);
+  });
+  searchInput.addEventListener("input", () => {
+    loadAttendanceDashboard(searchInput.value, dateInput.value);
+  });
+}
+
+function setupMarkAttendancePage() {
+  const form = document.getElementById("attendanceForm");
+  if (!form) return;
+
+  const employeeSelect = document.getElementById("attendanceEmployee");
+  const dateInput = document.getElementById("attendanceEntryDate");
+  const rows = document.getElementById("attendanceEntryRows");
+  populateEmployeeSelect(employeeSelect);
+  dateInput.value = localDateValue();
+  loadAttendanceEntry(dateInput.value);
+
+  dateInput.addEventListener("change", () => loadAttendanceEntry(dateInput.value));
+  rows.addEventListener("click", event => {
+    const button = event.target.closest("[data-delete-attendance]");
+    if (!button) return;
+
+    const records = getAttendanceRecords();
+    records.splice(Number(button.dataset.deleteAttendance), 1);
+    saveData("hrAttendance", records);
+    loadAttendanceEntry(dateInput.value);
+  });
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const employeeName = employeeSelect.value;
+    const employee = getData("hrSalaries", defaultSalaries)
+      .find(item => item.name === employeeName);
+    if (!employee) {
+      document.getElementById("attendanceMessage").textContent =
+        "Select an employee from the list before saving.";
+      return;
+    }
+
+    const records = getAttendanceRecords();
+    const existingRecord = records.find(record =>
+      record.name === employeeName && record.date === dateInput.value
+    );
+    if (existingRecord) {
+      existingRecord.status = document.getElementById("attendanceStatus").value;
+      existingRecord.department = employee.department;
+    } else {
+      records.push({
+        name: employee.name,
+        department: employee.department,
+        date: dateInput.value,
+        status: document.getElementById("attendanceStatus").value
+      });
+    }
+    saveData("hrAttendance", records);
+    document.getElementById("attendanceMessage").textContent =
+      existingRecord ? "Attendance updated successfully." : "Attendance saved successfully.";
+    employeeSelect.value = "";
+    loadAttendanceEntry(dateInput.value);
+  });
+}
+
+function countLeaveDays(startDate, endDate) {
+  const [startYear, startMonth, startDay] = startDate.split("-").map(Number);
+  const [endYear, endMonth, endDay] = endDate.split("-").map(Number);
+  const start = Date.UTC(startYear, startMonth - 1, startDay);
+  const end = Date.UTC(endYear, endMonth - 1, endDay);
+  return Math.floor((end - start) / 86400000) + 1;
+}
+
+function getLeaveApplications() {
+  return getData("hrLeaveApplications", []);
+}
+
+function createLeaveSummary(item, includeEmployee = false) {
+  const card = document.createElement("article");
+  card.className = "leave-item";
+  const heading = document.createElement("h3");
+  heading.textContent = includeEmployee
+    ? `${item.name} · ${item.type} leave`
+    : `${item.type} leave`;
+  const dates = document.createElement("p");
+  dates.textContent = `${formatDate(item.startDate)} – ${formatDate(item.endDate)} · ${countLeaveDays(item.startDate, item.endDate)} day(s)`;
+  const reason = document.createElement("p");
+  reason.textContent = item.reason;
+  const status = document.createElement("span");
+  status.className = "status " + item.status.toLowerCase();
+  status.textContent = item.status;
+  card.append(heading, dates, reason, status);
+  return card;
+}
+
+function loadMyLeaveApplications(name) {
+  const list = document.getElementById("myLeaveApplications");
+  if (!list) return;
+
+  const applications = getLeaveApplications()
+    .filter(item => item.name.toLowerCase() === name.toLowerCase())
+    .slice(-3)
+    .reverse();
+  list.innerHTML = "";
+  if (applications.length === 0) {
+    list.textContent = "Your recent applications will appear here after you submit one.";
+    return;
+  }
+  applications.forEach(item => list.appendChild(createLeaveSummary(item)));
+}
+
+function setupLeaveApplicationPage() {
+  const form = document.getElementById("leaveApplicationForm");
+  if (!form) return;
+
+  const nameInput = document.getElementById("leaveEmployee");
+  nameInput.addEventListener("input", () => loadMyLeaveApplications(nameInput.value.trim()));
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const startDate = document.getElementById("leaveStartDate").value;
+    const endDate = document.getElementById("leaveEndDate").value;
+    const message = document.getElementById("leaveApplicationMessage");
+    if (endDate < startDate) {
+      message.className = "form-message form-error";
+      message.textContent = "End date must be the same as or later than the start date.";
+      return;
+    }
+
+    const applications = getLeaveApplications();
+    applications.push({
+      name: nameInput.value.trim(),
+      type: document.getElementById("leaveType").value,
+      startDate,
+      endDate,
+      reason: document.getElementById("leaveReason").value.trim(),
+      status: "Pending"
+    });
+    saveData("hrLeaveApplications", applications);
+    message.className = "form-message";
+    message.textContent = "Leave application submitted successfully.";
+    loadMyLeaveApplications(nameInput.value.trim());
+    form.reset();
+  });
+}
+
+function loadLeaveRecords(searchText = "", statusFilter = "") {
+  const rows = document.getElementById("leaveRecordRows");
+  if (!rows) return;
+
+  const applications = getLeaveApplications();
+  document.getElementById("leaveTotalCount").textContent = applications.length;
+  document.getElementById("leavePendingCount").textContent =
+    applications.filter(item => item.status === "Pending").length;
+  document.getElementById("leaveApprovedCount").textContent =
+    applications.filter(item => item.status === "Approved").length;
+
+  const filtered = applications
+    .map((item, index) => ({ ...item, originalIndex: index }))
+    .filter(item =>
+      item.name.toLowerCase().includes(searchText.toLowerCase()) &&
+      (!statusFilter || item.status === statusFilter)
+    );
+  rows.innerHTML = "";
+  filtered.forEach(item => {
+    const row = document.createElement("tr");
+    appendCell(row, item.name);
+    appendCell(row, item.type);
+    appendCell(row, `${formatDate(item.startDate)} – ${formatDate(item.endDate)}`);
+    appendCell(row, countLeaveDays(item.startDate, item.endDate));
+    appendCell(row, item.reason);
+    appendStatusCell(row, item.status);
+
+    const action = document.createElement("td");
+    if (item.status === "Pending") {
+      ["Approved", "Rejected"].forEach(status => {
+        const button = document.createElement("button");
+        button.className = status === "Approved" ? "action-button" : "delete-button";
+        button.type = "button";
+        button.textContent = status === "Approved" ? "Approve" : "Reject";
+        button.dataset.updateLeave = item.originalIndex;
+        button.dataset.leaveStatus = status;
+        action.appendChild(button);
+      });
+    }
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "delete-button";
+    deleteButton.type = "button";
+    deleteButton.textContent = "Delete";
+    deleteButton.dataset.deleteLeave = item.originalIndex;
+    action.appendChild(deleteButton);
+    row.appendChild(action);
+    rows.appendChild(row);
+  });
+
+  if (filtered.length === 0) {
+    rows.innerHTML = '<tr><td colspan="7">No leave applications found.</td></tr>';
+  }
+}
+
+function setupLeaveRecordsPage() {
+  const rows = document.getElementById("leaveRecordRows");
+  if (!rows) return;
+
+  const searchInput = document.getElementById("leaveSearch");
+  const statusFilter = document.getElementById("leaveStatusFilter");
+  const refresh = () => loadLeaveRecords(searchInput.value, statusFilter.value);
+  refresh();
+  searchInput.addEventListener("input", refresh);
+  statusFilter.addEventListener("change", refresh);
+  rows.addEventListener("click", event => {
+    const updateButton = event.target.closest("[data-update-leave]");
+    const deleteButton = event.target.closest("[data-delete-leave]");
+    const applications = getLeaveApplications();
+    if (updateButton) {
+      applications[Number(updateButton.dataset.updateLeave)].status =
+        updateButton.dataset.leaveStatus;
+    } else if (deleteButton) {
+      applications.splice(Number(deleteButton.dataset.deleteLeave), 1);
+    } else {
+      return;
+    }
+    saveData("hrLeaveApplications", applications);
+    refresh();
+  });
 }
 
 // Salary Dashboard
@@ -265,4 +613,8 @@ document.addEventListener("DOMContentLoaded", () => {
   setupSalaryPage();
   setupPerformancePage();
   setupAnnouncementsPage();
+  setupAttendanceDashboard();
+  setupMarkAttendancePage();
+  setupLeaveApplicationPage();
+  setupLeaveRecordsPage();
 });

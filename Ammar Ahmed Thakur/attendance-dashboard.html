@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Dashboard | HR Connect</title>
+  <link rel="stylesheet" href="../Adan Alem/style.css">
+  <script src="../Adan Alem/script.js" defer></script>
+  <script src="../General/app-shell.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../General/index.html">HR <span>Connect</span></a>
+    <nav>
+      <a href="../Adan Alem/salary-dashboard.html">Dashboard</a>
+      <a href="../Adan Alem/salary-records.html">Salary Records</a>
+      <a class="active" href="attendance-dashboard.html">Attendance</a>
+      <a href="mark-attendance.html">Mark Attendance</a>
+      <a href="leave-application.html">Apply for Leave</a>
+      <a href="leave-records.html">Leave Records</a>
+      <a href="../Adan Alem/performance.html">Performance</a>
+      <a href="../Adan Alem/announcements.html">Announcements</a>
+    </nav>
+  </header>
+  <main class="container">
+    <section class="welcome">
+      <div><p class="eyebrow">WORKFORCE MANAGEMENT</p><h1>Attendance Dashboard</h1><p>Review daily attendance and employee status.</p></div>
+      <a class="button" href="mark-attendance.html">Mark attendance</a>
+    </section>
+    <section class="stats-grid">
+      <article class="stat-card"><p>Marked</p><h2 id="attendanceMarkedCount">0</h2><span>Selected date</span></article>
+      <article class="stat-card"><p>Present</p><h2 id="attendancePresentCount">0</h2><span>Selected date</span></article>
+      <article class="stat-card"><p>Late</p><h2 id="attendanceLateCount">0</h2><span>Selected date</span></article>
+      <article class="stat-card"><p>Absent</p><h2 id="attendanceAbsentCount">0</h2><span>Selected date</span></article>
+    </section>
+    <section class="panel">
+      <div class="panel-heading">
+        <div><h2>Daily Attendance</h2><p>Choose a date or search for an employee.</p></div>
+        <div class="filter-controls">
+          <label class="visually-hidden" for="attendanceDate">Attendance date</label>
+          <input id="attendanceDate" type="date">
+          <label class="visually-hidden" for="attendanceSearch">Search employees</label>
+          <input id="attendanceSearch" class="search" type="search" placeholder="Search employee...">
+        </div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Employee</th><th>Department</th><th>Date</th><th>Status</th></tr></thead><tbody id="attendanceDashboardRows"></tbody></table></div>
+    </section>
+    <p class="note">Attendance records are sample data saved in this browser only.</p>
+  </main>
+  <footer>© 2026 HR Connect · Student Project</footer>
+</body>
+</html>

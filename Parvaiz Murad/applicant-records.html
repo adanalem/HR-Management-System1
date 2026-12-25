@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applicant Records | HR Connect</title>
+  <link rel="stylesheet" href="Parvaiz_style_viva.css">
+  <link rel="stylesheet" href="../Adan Alem/style.css">
+  <script src="parvaiz.js" defer></script>
+  <script src="../General/app-shell.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="../General/index.html">HR <span>Connect</span></a>
+  <nav>
+    <a href="job-vacancies.html">Job Vacancies</a>
+    <a href="job-application.html">Application Form</a>
+    <a class="active" href="applicant-records.html">Applicant Records</a>
+    <a href="interview-schedule.html">Interview Schedule</a>
+    <a href="../Adan Alem/salary-dashboard.html">Salary Dashboard</a>
+  </nav>
+</header>
+
+<main class="container">
+
+<section class="welcome">
+  <div><p class="eyebrow">APPLICATION MANAGEMENT</p><h1>Applicant Records</h1><p>View, search and manage submitted job applications.</p></div>
+</section>
+<section class="panel">
+  <div class="panel-heading"><div><h2>All Applicants</h2><p>Applications submitted through the form appear here.</p></div><input id="applicantSearch" class="search" type="search" placeholder="Search applicant..."></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Position</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody id="applicantRows"></tbody>
+  </table></div>
+</section>
+
+</main>
+<footer>© 2026 HR Connect · Student Project</footer>
+</body>
+</html>
