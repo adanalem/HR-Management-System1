@@ -34,18 +34,17 @@
     <main id="main-content">
         <section id="directory-header">
             <h1>Employees Directory</h1>
-            <p>View, search, and manage all registered employees in your organization.</p>
-            <h2>All Employees</h2>
+            <p>Browse, filter, update status, or export staff records stored in this browser.</p>
+            <div id="directory-summary">
+                <span>Total: <strong id="countTotal">0</strong></span> |
+                <span>Active: <strong id="countActive">0</strong></span> |
+                <span>Departments: <strong id="countDepts">0</strong></span> |
+                <span>Showing: <strong id="countShowing">0</strong></span>
+            </div>
         </section>
 
-        <section id="search-section">
-            <h2>Search Employees</h2>
-            <input type="text" id="search" placeholder="Search by employee name or ID">
-            <button type="button" id="searchBtn">Search</button>
-        </section>
-
-        <section id="department-filter">
-            <h2>Filter by Department</h2>
+        <section id="directory-controls">
+            <input type="text" id="search" placeholder="Search by name, ID, email, or role">
             <select id="deptFilter">
                 <option value="all">All Departments</option>
                 <option value="IT">IT</option>
@@ -56,6 +55,14 @@
                 <option value="Operations">Operations</option>
                 <option value="Customer Support">Customer Support</option>
             </select>
+            <select id="statusFilter">
+                <option value="all">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+            </select>
+            <button type="button" id="clearFiltersBtn">Clear</button>
+            <button type="button" id="exportCsvBtn">Export CSV</button>
+            <button type="button" id="resetDefaultsBtn">Restore Sample Data</button>
         </section>
 
         <section id="employee-list">
@@ -68,7 +75,7 @@
                         <th>Position</th>
                         <th>Email</th>
                         <th>Status</th>
-                        <th>Action</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody id="employeeTableBody"></tbody>
@@ -76,7 +83,6 @@
         </section>
     </main>
 
-    <script src="HRscript.js"></script>
     <script>
         (function () {
             const KEY = "hrConnectDirectory_v1";
@@ -88,8 +94,13 @@
 
             const tbody = document.getElementById("employeeTableBody");
             const searchInput = document.getElementById("search");
-            const searchBtn = document.getElementById("searchBtn");
             const deptFilter = document.getElementById("deptFilter");
+            const statusFilter = document.getElementById("statusFilter");
+            const clearFiltersBtn = document.getElementById("clearFiltersBtn");
+            const exportCsvBtn = document.getElementById("exportCsvBtn");
+            const resetDefaultsBtn = document.getElementById("resetDefaultsBtn");
+
+            let currentFiltered = [];
 
             function escapeHtml(str) {
                 return String(str ?? "")
@@ -100,38 +111,62 @@
             }
 
             function loadEmployees() {
+                const raw = localStorage.getItem(KEY);
+                if (raw === null) {
+                    localStorage.setItem(KEY, JSON.stringify(defaultEmployees));
+                    return [...defaultEmployees];
+                }
                 try {
-                    const parsed = JSON.parse(localStorage.getItem(KEY));
-                    if (Array.isArray(parsed) && parsed.length) return parsed;
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
                 } catch (_) {}
-                localStorage.setItem(KEY, JSON.stringify(defaultEmployees));
-                return [...defaultEmployees];
+                return [];
+            }
+
+            function saveEmployees(list) {
+                localStorage.setItem(KEY, JSON.stringify(list));
+            }
+
+            function updateSummary(all, filtered) {
+                const active = all.filter((e) => (e.status || "Active").toLowerCase() === "active").length;
+                const depts = new Set(all.map((e) => (e.department || "").trim()).filter(Boolean)).size;
+                document.getElementById("countTotal").textContent = String(all.length);
+                document.getElementById("countActive").textContent = String(active);
+                document.getElementById("countDepts").textContent = String(depts);
+                document.getElementById("countShowing").textContent = String(filtered.length);
             }
 
             function render() {
                 const all = loadEmployees();
                 const query = (searchInput.value || "").trim().toLowerCase();
                 const dept = deptFilter.value;
+                const status = statusFilter.value;
 
-                const filtered = all.filter((emp) => {
+                currentFiltered = all.filter((emp) => {
                     const fullName = `${emp.firstName || ""} ${emp.lastName || ""}`.trim();
+                    const empStatus = emp.status || "Active";
                     const matchesDept = dept === "all" || (emp.department || "").toLowerCase() === dept.toLowerCase();
+                    const matchesStatus = status === "all" || empStatus.toLowerCase() === status.toLowerCase();
                     const matchesQuery =
                         !query ||
                         (emp.id || "").toLowerCase().includes(query) ||
-                        fullName.toLowerCase().includes(query);
-                    return matchesDept && matchesQuery;
+                        fullName.toLowerCase().includes(query) ||
+                        (emp.email || "").toLowerCase().includes(query) ||
+                        (emp.position || "").toLowerCase().includes(query);
+                    return matchesDept && matchesStatus && matchesQuery;
                 });
 
-                if (!filtered.length) {
+                updateSummary(all, currentFiltered);
+
+                if (!currentFiltered.length) {
                     tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No matching employees found.</td></tr>';
                     return;
                 }
 
-                tbody.innerHTML = filtered
+                tbody.innerHTML = currentFiltered
                     .map((emp) => {
                         const fullName = `${emp.firstName || ""} ${emp.lastName || ""}`.trim() || "Unnamed";
-                        const status = emp.status || "Active";
+                        const empStatus = emp.status || "Active";
                         return `
                             <tr>
                                 <td>${escapeHtml(emp.id)}</td>
@@ -139,8 +174,12 @@
                                 <td>${escapeHtml(emp.department)}</td>
                                 <td>${escapeHtml(emp.position)}</td>
                                 <td>${escapeHtml(emp.email)}</td>
-                                <td>${escapeHtml(status)}</td>
-                                <td><button type="button" class="view-profile-btn" data-emp-id="${escapeHtml(emp.id)}">View Profile</button></td>
+                                <td>${escapeHtml(empStatus)}</td>
+                                <td>
+                                    <button type="button" class="view-profile-btn" data-emp-id="${escapeHtml(emp.id)}">Profile</button>
+                                    <button type="button" class="toggle-status-btn" data-emp-id="${escapeHtml(emp.id)}">Toggle Status</button>
+                                    <button type="button" class="delete-emp-btn" data-emp-id="${escapeHtml(emp.id)}">Delete</button>
+                                </td>
                             </tr>
                         `;
                     })
@@ -148,15 +187,61 @@
 
                 tbody.querySelectorAll(".view-profile-btn").forEach((btn) => {
                     btn.addEventListener("click", () => {
-                        const empId = btn.getAttribute("data-emp-id");
-                        window.location.href = `profile.html?id=${encodeURIComponent(empId)}`;
+                        window.location.href = `profile.html?id=${encodeURIComponent(btn.dataset.empId)}`;
+                    });
+                });
+
+                tbody.querySelectorAll(".toggle-status-btn").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const updated = loadEmployees().map((emp) => {
+                            if (emp.id !== btn.dataset.empId) return emp;
+                            const nextStatus = (emp.status || "Active") === "Active" ? "Inactive" : "Active";
+                            return { ...emp, status: nextStatus };
+                        });
+                        saveEmployees(updated);
+                        render();
+                    });
+                });
+
+                tbody.querySelectorAll(".delete-emp-btn").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const updated = loadEmployees().filter((emp) => emp.id !== btn.dataset.empId);
+                        saveEmployees(updated);
+                        render();
                     });
                 });
             }
 
+            function exportCsv() {
+                const headers = ["ID", "First Name", "Last Name", "Department", "Position", "Email", "Status"];
+                const rows = currentFiltered.map((e) =>
+                    [e.id, e.firstName, e.lastName, e.department, e.position, e.email, e.status || "Active"]
+                        .map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`)
+                        .join(",")
+                );
+                const blob = new Blob([[headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "employees-directory.csv";
+                a.click();
+                URL.revokeObjectURL(url);
+            }
+
             searchInput.addEventListener("input", render);
-            searchBtn.addEventListener("click", render);
             deptFilter.addEventListener("change", render);
+            statusFilter.addEventListener("change", render);
+            clearFiltersBtn.addEventListener("click", () => {
+                searchInput.value = "";
+                deptFilter.value = "all";
+                statusFilter.value = "all";
+                render();
+            });
+            exportCsvBtn.addEventListener("click", exportCsv);
+            resetDefaultsBtn.addEventListener("click", () => {
+                saveEmployees([...defaultEmployees]);
+                render();
+            });
 
             render();
         })();
