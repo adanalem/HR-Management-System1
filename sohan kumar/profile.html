@@ -3,146 +3,164 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Employee Profile |  HR Connects</title>
+    <title>Employee Profile | HR Connect</title>
     <link rel="stylesheet" href="HRstyle.css">
 </head>
 <body>
     <nav id="navvv">
-    <div class="nav-brand">
-        <div class="brand-mark">HR</div>
-        <div class="brand-text">
-            <h1>HR Connect</h1>
-            <p>Human Resources Workspace</p>
+        <div class="nav-brand">
+            <div class="brand-mark">HR</div>
+            <div class="brand-text">
+                <h1>HR Connect</h1>
+                <p>Employee Management</p>
+            </div>
+            <span class="module-count">4 PAGES</span>
         </div>
-        <span class="module-count">16 MODULES</span>
-    </div>
-    <div class="nav-groups">
-        <div class="nav-group">
-            <h2>Employee Management</h2>
-            <a href="index.html" data-page="index.html">Home Dashboard</a>
-            <a href="employees.html" data-page="employees.html">Employee Directory</a>
-            <a href="add-employee.html" data-page="add-employee.html">Add Employee</a>
-            <a href="profile.html" data-page="profile.html" class="active">Employee Profile</a>
+        <div class="nav-groups">
+            <div class="nav-group">
+                <h2>Employee Management</h2>
+                <a href="index.html" data-page="index.html">Module Home</a>
+                <a href="employees.html" data-page="employees.html">Employees Directory</a>
+                <a href="add-employee.html" data-page="add-employee.html">Add Employee</a>
+                <a href="profile.html" data-page="profile.html" class="active">Employee Profile</a>
+            </div>
+            <div class="nav-group">
+                <h2>Project Hub</h2>
+                <a href="../index.html">Central Team Hub</a>
+            </div>
         </div>
-        <div class="nav-group">
-            <h2>Attendance &amp; Leave</h2>
-            <a href="attendance-dashboard.html">Attendance Dashboard</a>
-            <a href="mark-attendance.html">Mark Attendance</a>
-            <a href="leave-application.html">Apply for Leave</a>
-            <a href="leave-records.html">Leave Records</a>
-        </div>
-        <div class="nav-group">
-            <h2>Salary &amp; People</h2>
-            <a href="salary-dashboard.html">Salary Dashboard</a>
-            <a href="salary-records.html">Salary Records</a>
-            <a href="performance.html">Performance</a>
-            <a href="announcements.html">Announcements</a>
-        </div>
-        <div class="nav-group">
-            <h2>Recruitment</h2>
-            <a href="job-vacancies.html">Job Vacancies</a>
-            <a href="job-application.html">Application Form</a>
-            <a href="applicant-records.html">Applicant Records</a>
-            <a href="interview-schedule.html">Interview Schedule</a>
-        </div>
-    </div>
-</nav>
-    <section id="profile-header">
-    <h1>Employee Profile</h1>
-    <p>View detailed information about an employee, including personal and employment details.</p>
-    <h2>Employee Information</h2>
-    </section>
-    <section id="profile-details">
-    <h2>Personal Details</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>Employee Detail</th>
-                <th>Information</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>Employee ID</td>
-                <td>EMP001</td>
-            </tr>
-            <tr>
-                <td>Full Name</td>
-                <td>Ahmed Ali</td>
-            </tr>
-            <tr>
-                <td>Date of Birth</td>
-                <td>15 March 2002</td>
-            </tr>
-            <tr>
-                <td>Gender</td>
-                <td>Male</td>
-            </tr>
-            <tr>
-                <td>Phone Number</td>
-                <td>03001234567</td>
-            </tr>
-            <tr>
-                <td>Email Address</td>
-                <td>ahmed@gmail.com</td>
-            </tr>
-            <tr>
-                <td>Home Address</td>
-                <td>Karachi, Pakistan</td>
-            </tr>
-        </tbody>
-    </table>
-    </section>
-    <section id="employment-details">
-    <h2>Employment Details</h2>
-    <table>
-        <tbody>
-        <tr>
-            <th>Department</th>
-            <td>IT</td>
-        </tr>
-        <tr>
-            <th>Job Position</th>
-            <td>Software Developer</td>
-        </tr>
-        <tr>
-            <th>Employment Type</th>
-            <td>Full-time</td>
-        </tr>
-        <tr>
-            <th>Joining Date</th>
-            <td>10 January 2024</td>
-        </tr>
-        <tr>
-            <th>Salary</th>
-            <td>60,000</td>
-        </tr>
-        <tr>
-            <th>Work Location</th>
-            <td>Karachi</td>
-        </tr>
-        </tbody>
-    </table>
-    </section>
-    <section id="emergency-contact">
-     <h2>Emergency Contact Details</h2>
-     <table>
-        <tbody>
-            <tr>
-                <th>Contact Name</th>
-                <td>Sara Ali</td>
-            </tr>
-            <tr>
-                <th>Relationship</th>
-                <td>Mother</td>
-            </tr>
-            <tr>
-                <th>Emergency Phone Number</th>
-                <td>03009876543</td>
-            </tr>
-        </tbody>
-     </table>
-    </section>
+    </nav>
+
+    <main id="main-content">
+        <section id="profile-header">
+            <h1>Employee Profile</h1>
+            <p>View detailed information about an employee, including personal and employment details.</p>
+            <h2>Employee Information</h2>
+        </section>
+
+        <section id="profile-details">
+            <h2>Personal Details</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Employee Detail</th>
+                        <th>Information</th>
+                    </tr>
+                </thead>
+                <tbody id="personalDetailsBody">
+                    <tr><td>Employee ID</td><td>EMP001</td></tr>
+                    <tr><td>Full Name</td><td>Ahmed Ali</td></tr>
+                    <tr><td>Date of Birth</td><td>15 March 2002</td></tr>
+                    <tr><td>Gender</td><td>Male</td></tr>
+                    <tr><td>Phone Number</td><td>03001234567</td></tr>
+                    <tr><td>Email Address</td><td>ahmed@gmail.com</td></tr>
+                    <tr><td>Home Address</td><td>Karachi, Pakistan</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="employment-details">
+            <h2>Employment Details</h2>
+            <table id="employmentDetailsBody">
+                <tbody>
+                    <tr><th>Department</th><td>IT</td></tr>
+                    <tr><th>Job Position</th><td>Software Developer</td></tr>
+                    <tr><th>Employment Type</th><td>Full-time</td></tr>
+                    <tr><th>Joining Date</th><td>10 January 2024</td></tr>
+                    <tr><th>Salary</th><td>60,000</td></tr>
+                    <tr><th>Work Location</th><td>Karachi</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="emergency-contact">
+            <h2>Emergency Contact Details</h2>
+            <table id="emergencyContactBody">
+                <tbody>
+                    <tr><th>Contact Name</th><td>Sara Ali</td></tr>
+                    <tr><th>Relationship</th><td>Mother</td></tr>
+                    <tr><th>Emergency Phone Number</th><td>03009876543</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
     <script src="HRscript.js"></script>
+    <script>
+        (function () {
+            const KEY = "hrConnectDirectory_v1";
+            const defaultEmployees = [
+                {
+                    id: "EMP001",
+                    firstName: "Ahmed",
+                    lastName: "Ali",
+                    dob: "15 March 2002",
+                    gender: "Male",
+                    phone: "03001234567",
+                    email: "ahmed@gmail.com",
+                    address: "Karachi, Pakistan",
+                    department: "IT",
+                    position: "Software Developer",
+                    employmentType: "Full-time",
+                    joiningDate: "10 January 2024",
+                    salary: "60,000",
+                    workLocation: "Karachi",
+                    emergencyName: "Sara Ali",
+                    emergencyRelation: "Mother",
+                    emergencyPhone: "03009876543"
+                }
+            ];
+
+            function escapeHtml(str) {
+                return String(str ?? "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;");
+            }
+
+            const params = new URLSearchParams(window.location.search);
+            const requestedId = params.get("id");
+
+            let list = [];
+            try {
+                const parsed = JSON.parse(localStorage.getItem(KEY));
+                if (Array.isArray(parsed)) list = parsed;
+            } catch (_) {}
+
+            const emp =
+                list.find((item) => item.id === requestedId) ||
+                list[0] ||
+                defaultEmployees[0];
+
+            const fullName = `${emp.firstName || ""} ${emp.lastName || ""}`.trim() || "N/A";
+            const val = (v) => (v && String(v).trim() ? escapeHtml(v) : "N/A");
+
+            document.getElementById("personalDetailsBody").innerHTML = `
+                <tr><td>Employee ID</td><td>${val(emp.id)}</td></tr>
+                <tr><td>Full Name</td><td>${escapeHtml(fullName)}</td></tr>
+                <tr><td>Date of Birth</td><td>${val(emp.dob)}</td></tr>
+                <tr><td>Gender</td><td>${val(emp.gender)}</td></tr>
+                <tr><td>Phone Number</td><td>${val(emp.phone)}</td></tr>
+                <tr><td>Email Address</td><td>${val(emp.email)}</td></tr>
+                <tr><td>Home Address</td><td>${val(emp.address)}</td></tr>
+            `;
+
+            document.querySelector("#employmentDetailsBody tbody").innerHTML = `
+                <tr><th>Department</th><td>${val(emp.department)}</td></tr>
+                <tr><th>Job Position</th><td>${val(emp.position)}</td></tr>
+                <tr><th>Employment Type</th><td>${val(emp.employmentType)}</td></tr>
+                <tr><th>Joining Date</th><td>${val(emp.joiningDate)}</td></tr>
+                <tr><th>Salary</th><td>${val(emp.salary)}</td></tr>
+                <tr><th>Work Location</th><td>${val(emp.workLocation)}</td></tr>
+            `;
+
+            document.querySelector("#emergencyContactBody tbody").innerHTML = `
+                <tr><th>Contact Name</th><td>${val(emp.emergencyName)}</td></tr>
+                <tr><th>Relationship</th><td>${val(emp.emergencyRelation)}</td></tr>
+                <tr><th>Emergency Phone Number</th><td>${val(emp.emergencyPhone)}</td></tr>
+            `;
+        })();
+    </script>
 </body>
 </html>
