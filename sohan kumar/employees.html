@@ -42,6 +42,7 @@
             <h2>Search Employees</h2>
             <input type="text" id="search" placeholder="Search by employee name or ID">
             <button type="button" id="searchBtn">Search</button>
+            <button type="button" id="clearBtn">Clear</button>
         </section>
 
         <section id="department-filter">
@@ -55,6 +56,11 @@
                 <option value="Sales">Sales</option>
                 <option value="Operations">Operations</option>
                 <option value="Customer Support">Customer Support</option>
+            </select>
+            <select id="statusFilter">
+                <option value="all">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
             </select>
         </section>
 
@@ -76,7 +82,6 @@
         </section>
     </main>
 
-    <script src="HRscript.js"></script>
     <script>
         (function () {
             const KEY = "hrConnectDirectory_v1";
@@ -89,7 +94,9 @@
             const tbody = document.getElementById("employeeTableBody");
             const searchInput = document.getElementById("search");
             const searchBtn = document.getElementById("searchBtn");
+            const clearBtn = document.getElementById("clearBtn");
             const deptFilter = document.getElementById("deptFilter");
+            const statusFilter = document.getElementById("statusFilter");
 
             function escapeHtml(str) {
                 return String(str ?? "")
@@ -100,27 +107,34 @@
             }
 
             function loadEmployees() {
+                const raw = localStorage.getItem(KEY);
+                if (raw === null) {
+                    localStorage.setItem(KEY, JSON.stringify(defaultEmployees));
+                    return [...defaultEmployees];
+                }
                 try {
-                    const parsed = JSON.parse(localStorage.getItem(KEY));
-                    if (Array.isArray(parsed) && parsed.length) return parsed;
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
                 } catch (_) {}
-                localStorage.setItem(KEY, JSON.stringify(defaultEmployees));
-                return [...defaultEmployees];
+                return [];
             }
 
             function render() {
                 const all = loadEmployees();
                 const query = (searchInput.value || "").trim().toLowerCase();
                 const dept = deptFilter.value;
+                const status = statusFilter.value;
 
                 const filtered = all.filter((emp) => {
                     const fullName = `${emp.firstName || ""} ${emp.lastName || ""}`.trim();
+                    const empStatus = emp.status || "Active";
                     const matchesDept = dept === "all" || (emp.department || "").toLowerCase() === dept.toLowerCase();
+                    const matchesStatus = status === "all" || empStatus.toLowerCase() === status.toLowerCase();
                     const matchesQuery =
                         !query ||
                         (emp.id || "").toLowerCase().includes(query) ||
                         fullName.toLowerCase().includes(query);
-                    return matchesDept && matchesQuery;
+                    return matchesDept && matchesStatus && matchesQuery;
                 });
 
                 if (!filtered.length) {
@@ -131,7 +145,7 @@
                 tbody.innerHTML = filtered
                     .map((emp) => {
                         const fullName = `${emp.firstName || ""} ${emp.lastName || ""}`.trim() || "Unnamed";
-                        const status = emp.status || "Active";
+                        const empStatus = emp.status || "Active";
                         return `
                             <tr>
                                 <td>${escapeHtml(emp.id)}</td>
@@ -139,7 +153,7 @@
                                 <td>${escapeHtml(emp.department)}</td>
                                 <td>${escapeHtml(emp.position)}</td>
                                 <td>${escapeHtml(emp.email)}</td>
-                                <td>${escapeHtml(status)}</td>
+                                <td>${escapeHtml(empStatus)}</td>
                                 <td><button type="button" class="view-profile-btn" data-emp-id="${escapeHtml(emp.id)}">View Profile</button></td>
                             </tr>
                         `;
@@ -156,7 +170,14 @@
 
             searchInput.addEventListener("input", render);
             searchBtn.addEventListener("click", render);
+            clearBtn.addEventListener("click", () => {
+                searchInput.value = "";
+                deptFilter.value = "all";
+                statusFilter.value = "all";
+                render();
+            });
             deptFilter.addEventListener("change", render);
+            statusFilter.addEventListener("change", render);
 
             render();
         })();
