@@ -13,7 +13,6 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --pending: #f59e0b;
     }
 
     * {
@@ -79,12 +78,6 @@
       border: 1px solid rgba(56, 189, 248, 0.35);
     }
 
-    .badge.pending {
-      background: rgba(245, 158, 11, 0.14);
-      color: var(--pending);
-      border-color: rgba(245, 158, 11, 0.35);
-    }
-
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -119,15 +112,6 @@
     .card-meta {
       font-size: 0.82rem;
       color: var(--muted);
-    }
-
-    .pending-box {
-      background: rgba(17, 24, 39, 0.75);
-      border: 1px dashed rgba(245, 158, 11, 0.45);
-      border-radius: 12px;
-      padding: 18px 20px;
-      color: var(--muted);
-      font-size: 0.95rem;
     }
 
     footer {
@@ -198,7 +182,7 @@
     <section class="member">
       <div class="member-header">
         <h2>adan 3</h2>
-        <span class="badge">Updated</span>
+        <span class="badge">Live</span>
       </div>
       <div class="grid">
         <a class="card" href="./adan%203/interview-schedule.html">
@@ -238,16 +222,6 @@
           <div class="card-title">Profile</div>
           <div class="card-meta">sohan kumar module</div>
         </a>
-      </div>
-    </section>
-
-    <section class="member">
-      <div class="member-header">
-        <h2>4th Member</h2>
-        <span class="badge pending">Pending</span>
-      </div>
-      <div class="pending-box">
-        4th member ka module abhi pending hai. Jab folder push ho jaye, to yahan unke cards add kar dena.
       </div>
     </section>
 
