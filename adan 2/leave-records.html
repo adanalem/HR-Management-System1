@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leave Records | HR Connect</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="salary-dashboard.html">HR <span>Connect</span></a>
+    <nav>
+      <a href="attendance-dashboard.html">Attendance</a>
+      <a href="mark-attendance.html">Mark Attendance</a>
+      <a href="leave-application.html">Apply for Leave</a>
+      <a class="active" href="leave-records.html">Leave Records</a>
+    
+    </nav>
+  </header>
+  <main class="container">
+    <section class="welcome"><div><p class="eyebrow">TIME OFF MANAGEMENT</p><h1>Leave Records</h1><p>Review applications and update their approval status.</p></div><a class="button" href="leave-application.html">New application</a></section>
+    <section class="stats-grid">
+      <article class="stat-card"><p>Total Applications</p><h2 id="leaveTotalCount">0</h2><span>All requests</span></article>
+      <article class="stat-card"><p>Pending</p><h2 id="leavePendingCount">0</h2><span>Awaiting review</span></article>
+      <article class="stat-card"><p>Approved</p><h2 id="leaveApprovedCount">0</h2><span>Approved requests</span></article>
+    </section>
+    <section class="panel">
+      <div class="panel-heading">
+        <div><h2>All Leave Applications</h2><p>Filter by status or search employee names.</p></div>
+        <div class="filter-controls">
+          <label class="visually-hidden" for="leaveStatusFilter">Filter leave status</label>
+          <select id="leaveStatusFilter"><option value="">All statuses</option><option>Pending</option><option>Approved</option><option>Rejected</option></select>
+          <label class="visually-hidden" for="leaveSearch">Search employee</label>
+          <input id="leaveSearch" class="search" type="search" placeholder="Search employee...">
+        </div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Employee</th><th>Leave type</th><th>Dates</th><th>Days</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead><tbody id="leaveRecordRows"></tbody></table></div>
+    </section>
+    <p class="note">Leave applications are sample data saved in this browser only.</p>
+  </main>
+  <footer>© 2026 HR Connect · Student Project</footer>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leave Application | HR Connect</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="salary-dashboard.html">HR <span>Connect</span></a>
+    <nav>
+      <a href="attendance-dashboard.html">Attendance</a>
+      <a href="mark-attendance.html">Mark Attendance</a>
+      <a class="active" href="leave-application.html">Apply for Leave</a>
+      <a href="leave-records.html">Leave Records</a>
+      
+    </nav>
+  </header>
+  <main class="container">
+    <section class="welcome"><div><p class="eyebrow">TIME OFF</p><h1>Leave Application</h1><p>Submit a leave request for HR to review.</p></div></section>
+    <section class="panel">
+      <div class="panel-heading"><div><h2>Request Leave</h2><p>All new applications are submitted with Pending status.</p></div></div>
+      <form id="leaveApplicationForm" class="form-grid">
+        <label>Employee name<input id="leaveEmployee" type="text" placeholder="e.g. Ali Khan" required></label>
+        <label>Leave type<select id="leaveType" required><option value="">Select leave type</option><option>Annual</option><option>Sick</option><option>Personal</option><option>Unpaid</option></select></label>
+        <label>Start date<input id="leaveStartDate" type="date" required></label>
+        <label>End date<input id="leaveEndDate" type="date" required></label>
+        <label class="full-width">Reason<textarea id="leaveReason" rows="4" placeholder="Briefly explain your request" required></textarea></label>
+        <button class="button" type="submit">Submit application</button>
+      </form>
+      <p id="leaveApplicationMessage" class="form-message" aria-live="polite"></p>
+    </section>
+    <section class="panel">
+      <div class="panel-heading"><div><h2>My Recent Applications</h2><p>Check the status of your requests on the Leave Records page.</p></div><a class="button secondary-button" href="leave-records.html">View leave records</a></div>
+      <div id="myLeaveApplications" class="leave-list"></div>
+    </section>
+  </main>
+  <footer>© 2026 HR Connect · Student Project</footer>
+</body>
+</html>

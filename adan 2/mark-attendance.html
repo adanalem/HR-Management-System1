@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mark Attendance | HR Connect</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="salary-dashboard.html">HR <span>Connect</span></a>
+    <nav>
+      <a href="attendance-dashboard.html">Attendance</a>
+      <a class="active" href="mark-attendance.html">Mark Attendance</a>
+      <a href="leave-application.html">Apply for Leave</a>
+      <a href="leave-records.html">Leave Records</a>
+    </nav>
+  </header>
+  <main class="container">
+    <section class="welcome"><div><p class="eyebrow">DAILY ATTENDANCE</p><h1>Mark Attendance</h1><p>Record or update an employee's attendance for a date.</p></div></section>
+    <section class="panel">
+      <div class="panel-heading"><div><h2>Attendance Entry</h2><p>Submitting an employee and date already on the list will update that record.</p></div></div>
+      <form id="attendanceForm" class="form-grid">
+        <label>Employee<select id="attendanceEmployee" required></select></label>
+        <label>Date<input id="attendanceEntryDate" type="date" required></label>
+        <label>Status<select id="attendanceStatus" required><option>Present</option><option>Late</option><option>Absent</option><option>On Leave</option></select></label>
+        <button class="button" type="submit">Save attendance</button>
+      </form>
+      <p id="attendanceMessage" class="form-message" aria-live="polite"></p>
+    </section>
+    <section class="panel">
+      <div class="panel-heading"><div><h2>Records for Selected Date</h2><p>Change the date above to view another day.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Employee</th><th>Department</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="attendanceEntryRows"></tbody></table></div>
+    </section>
+  </main>
+  <footer>© 2026 HR Connect · Student Project</footer>
+</body>
+</html>
