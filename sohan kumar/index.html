@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | HR Connect</title>
+    <link rel="stylesheet" href="HRstyle.css">
+</head>
+<body>
+    <nav id="navvv">
+    <div class="nav-brand">
+        <div class="brand-mark">HR</div>
+        <div class="brand-text">
+            <h1>HR Connect</h1>
+            <p>Human Resources Workspace</p>
+        </div>
+        <span class="module-count">16 MODULES</span>
+    </div>
+    <div class="nav-groups">
+        <div class="nav-group">
+            <h2>Employee Management</h2>
+            <a href="index.html" data-page="index.html" class="active">Home Dashboard</a>
+            <a href="employees.html" data-page="employees.html">Employee Directory</a>
+            <a href="add-employee.html" data-page="add-employee.html">Add Employee</a>
+            <a href="profile.html" data-page="profile.html">Employee Profile</a>
+        </div>
+        <div class="nav-group">
+            <h2>Attendance &amp; Leave</h2>
+            <a href="attendance-dashboard.html">Attendance Dashboard</a>
+            <a href="mark-attendance.html">Mark Attendance</a>
+            <a href="leave-application.html">Apply for Leave</a>
+            <a href="leave-records.html">Leave Records</a>
+        </div>
+        <div class="nav-group">
+            <h2>Salary &amp; People</h2>
+            <a href="salary-dashboard.html">Salary Dashboard</a>
+            <a href="salary-records.html">Salary Records</a>
+            <a href="performance.html">Performance</a>
+            <a href="announcements.html">Announcements</a>
+        </div>
+        <div class="nav-group">
+            <h2>Recruitment</h2>
+            <a href="job-vacancies.html">Job Vacancies</a>
+            <a href="job-application.html">Application Form</a>
+            <a href="applicant-records.html">Applicant Records</a>
+            <a href="interview-schedule.html">Interview Schedule</a>
+        </div>
+    </div>
+</nav>
+
+    <section id="sec">
+        <h1>Welcome to HR Management System</h1>
+        <p>Manage your organization's workforce efficiently with our HR Management System. View employee information, manage records, add new employees, and keep track of your company's workforce all in one place.</p>
+        <h2>Dashboard Overview</h2>
+    </section>
+
+    <div id="stats">
+    <div id="total">
+        <h3>Total Employees</h3>
+        <p>120</p>
+    </div>
+    <div id="active">
+        <h3>Active Employees</h3>
+        <p>105</p>
+    </div>
+    <div id="new">
+        <h3>New Employees</h3>
+        <p>10</p>
+    </div>
+    <div id="inactive">
+        <h3>Inactive Employees</h3>
+        <p>5</p>
+    </div>
+    </div>
+
+    <section id="quick-actions">
+        <h2>Quick Actions</h2>
+        <div>
+            <h3>Add New Employee</h3>
+            <p>Register a new employee in the system.</p>
+            <button>Add Employee</button>
+        </div>
+        <div>
+            <h3>View Employee Directory</h3>
+            <p>View and manage all registered employees.</p>
+            <button>View Employees</button>
+        </div>
+    </section>
+    <section id="recent-emp">
+        <h2>Recent Employees</h2>
+        <table border ="1">
+            <thead>
+            <tr>
+                <th>Employee ID</th>
+                <th>Employee Name</th>
+                <th>Department</th>
+                <th>Position</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>EMP001</td>
+                <td>Ahmed Ali</td>
+                <td>IT</td>
+                <td>Developer</td>
+                <td>Active</td>
+            </tr>
+            <tr>
+                <td>EMP002</td>
+                <td>Sara Khan</td>
+                <td>HR</td>
+                <td>HR Manager</td>
+                <td>Active</td>
+            </tr>
+            <tr>
+                <td>EMP003</td>
+                <td>John Smith</td>
+                <td>Finance</td>
+                <td>Accountant</td>
+                <td>Inactive</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+<script src="HRscript.js"></script>
+</body>
+</html>
